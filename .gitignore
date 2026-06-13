@@ -1,0 +1,20 @@
+node_modules/
+.next/
+out/
+build/
+.DS_Store
+*.log
+npm-debug.log*
+
+# Secrets — never commit
+.env
+.env.local
+.env*.local
+
+# Generated
+next-env.d.ts
+*.tsbuildinfo
+.npmcache/
+
+# Local tooling
+.claude/

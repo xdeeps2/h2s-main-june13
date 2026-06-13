@@ -1,0 +1,32 @@
+{
+  "name": "bol-yaar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bol Yaar — a voice-first AI exam-stress companion for students. Talk it out; it finds the stress patterns hiding behind your prep.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "next": "15.1.6",
+    "openai": "^4.77.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "15.1.6",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.8"
+  }
+}
