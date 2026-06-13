@@ -160,18 +160,41 @@ h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
 .timeline-labels span { font-size: 0.64rem; color: var(--ink-3); }
 
 /* ---------- insight cards ---------- */
+/* Apple Health-style highlight cards: tinted icon chip + text (no left bar). */
+.insights { display: grid; gap: 12px; }
 .insight {
-  position: relative; overflow: hidden;
-  border: 1px solid var(--border); border-radius: var(--radius-sm);
-  background: var(--card); padding: 14px 14px 14px 16px;
-  border-left: 3px solid var(--violet);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: linear-gradient(180deg, var(--card-2), var(--card));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
 }
-.insight + .insight { margin-top: 10px; }
-.insight--attention { border-left-color: var(--warn); }
-.insight--info { border-left-color: var(--good); }
-.insight--positive { border-left-color: var(--ok); }
-.insight-title { font-size: 0.96rem; font-weight: 600; margin-bottom: 3px; }
-.insight-detail { color: var(--ink-2); font-size: 0.86rem; }
+.insight-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+}
+.insight-icon--attention { background: rgba(242, 180, 65, 0.15); }
+.insight-icon--info { background: rgba(51, 197, 197, 0.15); }
+.insight-icon--positive { background: rgba(63, 210, 127, 0.15); }
+.insight-title { font-size: 0.98rem; font-weight: 600; margin-bottom: 3px; }
+.insight-detail { color: var(--ink-2); font-size: 0.88rem; line-height: 1.5; }
+
+/* journal analysis panels + reset-room list (replaces inline styles) */
+.analysis-reflection { margin: 0; }
+.chip--warn { border-color: var(--warn); color: var(--warn); }
+.card--inset { background: var(--bg-2); }
+.analysis-encourage { font-size: 0.86rem; }
+.field-error { color: var(--bad); }
+.grounding-intro { font-size: 0.84rem; margin: 8px 0 6px; }
+.grounding-list { margin: 0; padding-left: 18px; }
+.grounding-list li { margin: 5px 0; color: var(--ink); }
 
 /* ---------- chips ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -296,7 +319,7 @@ textarea, input, select {
 }
 .mood-option small { display: block; font-size: 0.6rem; color: var(--ink-3); margin-top: 2px; }
 .mood-option[aria-pressed="true"] { border-color: var(--violet); background: rgba(124, 92, 255, 0.12); }
-.analysis-card { margin-top: 14px; }
+.analysis-card { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
 .analysis-card ul { margin: 6px 0 0; padding-left: 18px; }
 .analysis-card li { margin: 3px 0; color: var(--ink-2); font-size: 0.88rem; }
 

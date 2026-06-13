@@ -1,4 +1,5 @@
 import type { HealthDay } from "./types";
+import { round1, rawMean } from "./util";
 
 /** Nights below this many hours count as "low sleep". */
 export const LOW_SLEEP_HOURS = 6;
@@ -10,8 +11,7 @@ export function recentHealth(days: HealthDay[], n: number): HealthDay[] {
 
 /** Mean of a numeric series, rounded to 1 dp. 0 when empty. */
 export function mean(values: number[]): number {
-  if (values.length === 0) return 0;
-  return Math.round((values.reduce((s, v) => s + v, 0) / values.length) * 10) / 10;
+  return round1(rawMean(values));
 }
 
 /** Direction of a series (first vs last), with a small dead-zone. */

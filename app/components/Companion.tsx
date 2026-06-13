@@ -60,8 +60,8 @@ export function Companion({ data, onRisk }: { data: AppData; onRisk?: (level: Ri
         }),
       });
       if (!res.ok) throw new Error("chat_unavailable");
-      const json = await res.json();
-      setMsgs((m) => [...m, { role: "ai", text: json.reply }]);
+      const json = (await res.json()) as { reply?: string };
+      setMsgs((m) => [...m, { role: "ai", text: json.reply ?? localReply(text) }]);
     } catch {
       setMsgs((m) => [...m, { role: "ai", text: localReply(text) }]);
     } finally {

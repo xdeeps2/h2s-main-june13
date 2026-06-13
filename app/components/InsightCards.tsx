@@ -7,23 +7,21 @@ const ICON: Record<string, string> = {
   "top-trigger": "🔁",
 };
 
-/** The "What's been messing with you" insight feed. */
+/** "What's been messing with you" — Apple Health-style highlight cards. */
 export function InsightCards({ insights }: { insights: Insight[] }) {
   if (insights.length === 0) {
     return <p className="muted">Keep checking in — patterns appear once there are a few entries.</p>;
   }
   return (
-    <div>
+    <div className="insights">
       {insights.map((it) => (
-        <div key={it.id} className={`insight insight--${it.tone}`}>
-          <div className="row" style={{ alignItems: "flex-start", gap: 10 }}>
-            <span aria-hidden="true" style={{ fontSize: "1.05rem", lineHeight: 1.2 }}>
-              {ICON[it.id] ?? "✨"}
-            </span>
-            <div>
-              <div className="insight-title">{it.title}</div>
-              <div className="insight-detail">{it.detail}</div>
-            </div>
+        <div key={it.id} className="insight">
+          <span className={`insight-icon insight-icon--${it.tone}`} aria-hidden="true">
+            {ICON[it.id] ?? "✨"}
+          </span>
+          <div>
+            <div className="insight-title">{it.title}</div>
+            <div className="insight-detail">{it.detail}</div>
           </div>
         </div>
       ))}
